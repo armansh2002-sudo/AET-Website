@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Engineering Technologies | Cryogenics & Energy Consulting</title>
+<meta name="description" content="Expert engineering consulting in cryogenics, clean energy, LNG, hydrogen systems, thermodynamics, and process engineering. Design, procurement, and training services.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1D3A;
+    --deep-blue: #102A52;
+    --accent-blue: #2E7DCC;
+    --ice-blue: #5BA8E8;
+    --frost: #D0E8F7;
+    --steel: #8CA0B8;
+    --white: #FAFCFF;
+    --off-white: #EEF3F9;
+    --warm-white: #F7F9FC;
+    --gold: #C89B3C;
+    --text-dark: #0D1B2E;
+    --text-mid: #3D5068;
+    --gradient-hero: linear-gradient(145deg, #0B1D3A 0%, #14325E 45%, #1A3F72 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(11, 29, 58, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(94, 168, 232, 0.12);
+    transition: background 0.3s;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 68px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--white);
+    letter-spacing: 0.03em;
+  }
+  .logo span { color: var(--ice-blue); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--frost); text-decoration: none; font-size: 0.88rem;
+    font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--ice-blue); }
+  .nav-cta {
+    background: var(--accent-blue); color: var(--white) !important;
+    padding: 0.5rem 1.3rem; border-radius: 4px;
+    transition: background 0.25s !important;
+  }
+  .nav-cta:hover { background: var(--ice-blue) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--gradient-hero);
+    min-height: 100vh; display: flex; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 600px 600px at 80% 30%, rgba(46, 125, 204, 0.15), transparent),
+      radial-gradient(ellipse 400px 400px at 20% 70%, rgba(91, 168, 232, 0.08), transparent);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content {
+    max-width: 1200px; margin: 0 auto; padding: 8rem 2rem 4rem;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(91, 168, 232, 0.12); border: 1px solid rgba(91, 168, 232, 0.25);
+    border-radius: 100px; padding: 0.4rem 1.2rem 0.4rem 0.8rem;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease-out;
+  }
+  .hero-badge-dot {
+    width: 8px; height: 8px; background: var(--ice-blue);
+    border-radius: 50%; animation: pulse 2s infinite;
+  }
+  .hero-badge span {
+    font-size: 0.8rem; color: var(--frost); font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    color: var(--white); line-height: 1.15;
+    max-width: 700px; margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease-out 0.1s both;
+  }
+  .hero h1 em {
+    font-style: normal; color: var(--ice-blue);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: ''; position: absolute; bottom: 2px; left: 0; width: 100%;
+    height: 3px; background: var(--gold); border-radius: 2px;
+  }
+  .hero p {
+    font-size: 1.12rem; color: var(--steel); line-height: 1.7;
+    max-width: 540px; margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s ease-out 0.2s both;
+  }
+  .hero-buttons {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s ease-out 0.3s both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-blue); color: var(--white);
+    padding: 0.9rem 2rem; border-radius: 5px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.25s, background 0.25s;
+    box-shadow: 0 4px 20px rgba(46, 125, 204, 0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(46, 125, 204, 0.4);
+    background: var(--ice-blue);
+  }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--frost);
+    padding: 0.9rem 2rem; border-radius: 5px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    border: 1.5px solid rgba(208, 232, 247, 0.25);
+    transition: border-color 0.25s, color 0.25s;
+    cursor: pointer;
+  }
+  .btn-outline:hover {
+    border-color: var(--ice-blue); color: var(--ice-blue);
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--deep-blue);
+    border-top: 1px solid rgba(91, 168, 232, 0.1);
+    border-bottom: 1px solid rgba(91, 168, 232, 0.1);
+  }
+  .stats-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding: 0 2rem;
+  }
+  .stat {
+    text-align: center; padding: 2rem 1rem;
+    border-right: 1px solid rgba(91, 168, 232, 0.1);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--ice-blue);
+  }
+  .stat-label {
+    font-size: 0.78rem; color: var(--steel); text-transform: uppercase;
+    letter-spacing: 0.08em; margin-top: 0.3rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 6rem 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; color: var(--accent-blue);
+    text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--text-dark); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--text-mid); line-height: 1.7;
+    max-width: 600px; margin-bottom: 3rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--warm-white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid rgba(46, 125, 204, 0.08);
+    border-radius: 10px; padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--accent-blue), var(--ice-blue));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(11, 29, 58, 0.08);
+    border-color: rgba(46, 125, 204, 0.15);
+  }
+  .service-icon {
+    width: 48px; height: 48px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem; font-size: 1.4rem;
+    background: linear-gradient(135deg, rgba(46, 125, 204, 0.1), rgba(91, 168, 232, 0.08));
+    color: var(--accent-blue);
+  }
+  .service-card h3 {
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 0.6rem;
+    color: var(--text-dark);
+  }
+  .service-card p {
+    font-size: 0.92rem; color: var(--text-mid); line-height: 1.65;
+  }
+
+  /* ── EXPERTISE (Cryogenics Spotlight) ── */
+  #expertise { background: var(--gradient-hero); color: var(--white); }
+  #expertise .section-label { color: var(--ice-blue); }
+  #expertise .section-title { color: var(--white); }
+  #expertise .section-subtitle { color: var(--steel); }
+  .expertise-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center;
+  }
+  .expertise-visual {
+    position: relative; background: rgba(91, 168, 232, 0.06);
+    border: 1px solid rgba(91, 168, 232, 0.12);
+    border-radius: 14px; padding: 3rem; text-align: center;
+  }
+  .cryo-temp {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; font-weight: 700; color: var(--ice-blue);
+    line-height: 1;
+  }
+  .cryo-temp-label {
+    font-size: 0.85rem; color: var(--steel); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-top: 0.5rem;
+  }
+  .cryo-molecules {
+    position: absolute; inset: 0; overflow: hidden; border-radius: 14px;
+  }
+  .cryo-molecules span {
+    position: absolute; width: 6px; height: 6px;
+    background: var(--ice-blue); border-radius: 50%; opacity: 0.2;
+    animation: float 6s ease-in-out infinite;
+  }
+  .cryo-molecules span:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+  .cryo-molecules span:nth-child(2) { top: 60%; left: 80%; animation-delay: 1s; }
+  .cryo-molecules span:nth-child(3) { top: 40%; left: 50%; animation-delay: 2s; }
+  .cryo-molecules span:nth-child(4) { top: 80%; left: 25%; animation-delay: 3s; }
+  .cryo-molecules span:nth-child(5) { top: 15%; left: 70%; animation-delay: 4s; }
+
+  .expertise-list { list-style: none; }
+  .expertise-list li {
+    display: flex; gap: 1rem; margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+  .expertise-list li .exp-icon {
+    flex-shrink: 0; width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(91, 168, 232, 0.1); display: flex;
+    align-items: center; justify-content: center;
+    color: var(--ice-blue); font-size: 1rem;
+  }
+  .expertise-list h4 {
+    font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem;
+  }
+  .expertise-list p {
+    font-size: 0.88rem; color: var(--steel); line-height: 1.6;
+  }
+
+  /* ── TRAINING ── */
+  #training { background: var(--white); }
+  .training-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(46, 125, 204, 0.08);
+    border-radius: 12px; padding: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center;
+  }
+  .training-topics { list-style: none; }
+  .training-topics li {
+    padding: 0.8rem 0; border-bottom: 1px solid rgba(46, 125, 204, 0.06);
+    font-size: 0.95rem; color: var(--text-mid);
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .training-topics li::before {
+    content: '▸'; color: var(--accent-blue); font-weight: 700;
+  }
+
+  /* ── WHY US ── */
+  #why { background: var(--off-white); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  }
+  .why-card {
+    text-align: center; padding: 2.5rem 1.5rem;
+  }
+  .why-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 700; color: var(--accent-blue);
+    opacity: 0.15; margin-bottom: 0.5rem;
+  }
+  .why-card h3 {
+    font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem;
+    color: var(--text-dark);
+  }
+  .why-card p {
+    font-size: 0.9rem; color: var(--text-mid); line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy); color: var(--white); }
+  #contact .section-label { color: var(--ice-blue); }
+  #contact .section-title { color: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  }
+  .contact-info p {
+    font-size: 1rem; color: var(--steel); line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .contact-detail {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem;
+  }
+  .contact-detail .cd-icon {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: rgba(91, 168, 232, 0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ice-blue); font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-detail span {
+    font-size: 0.95rem; color: var(--frost);
+  }
+  .contact-detail a {
+    color: var(--frost); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-detail a:hover { color: var(--ice-blue); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input,
+  .contact-form textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(91, 168, 232, 0.15);
+    border-radius: 6px; padding: 0.9rem 1.1rem;
+    color: var(--white); font-family: inherit; font-size: 0.92rem;
+    transition: border-color 0.25s;
+    outline: none;
+  }
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder { color: var(--steel); }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--accent-blue); }
+  .contact-form textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #071326;
+    border-top: 1px solid rgba(91, 168, 232, 0.08);
+    padding: 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: var(--steel);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+    50% { transform: translateY(-15px) scale(1.5); opacity: 0.4; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex; flex-direction: column;
+      position: absolute; top: 68px; left: 0; width: 100%;
+      background: rgba(11, 29, 58, 0.98); padding: 1.5rem 2rem;
+      gap: 1.2rem;
+    }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .expertise-grid, .training-card, .contact-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stats-inner { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(91, 168, 232, 0.1); }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">A<span>E</span>T</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#why">Why AET</a></li>
+      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Engineering Consulting</span>
+    </div>
+    <h1>Precision Engineering for <em>Extreme Environments</em></h1>
+    <p>From cryogenic systems operating at –270 °C to clean energy infrastructure — we deliver the engineering expertise that transforms complex challenges into reliable solutions.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Start a Conversation →</a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-number">20+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Projects Delivered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">–270°C</div>
+      <div class="stat-label">Operating Range</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">Global</div>
+      <div class="stat-label">Client Reach</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Engineering Services</h2>
+    <p class="section-subtitle">End-to-end engineering consulting across the full project lifecycle — from concept design through procurement and commissioning.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">❄️</div>
+        <h3>Cryogenic Systems</h3>
+        <p>Design, analysis, and optimisation of cryogenic processes and equipment. Expertise in LNG, liquid hydrogen, liquid nitrogen, and helium systems down to near absolute zero.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Clean Energy & Hydrogen</h3>
+        <p>Engineering solutions for hydrogen production, storage, and distribution. LNG regasification, fuel cell integration, and green energy transition projects.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Process & Mechanical Engineering</h3>
+        <p>Process simulation, equipment sizing, piping design, and mechanical integrity. Heat exchangers, pressure vessels, and rotating equipment.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌡️</div>
+        <h3>Thermodynamics & Heat Transfer</h3>
+        <p>Advanced thermodynamic analysis, thermal design, and energy efficiency optimisation. Phase equilibria, fluid properties, and system modelling.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Design & Procurement</h3>
+        <p>Front-end engineering design (FEED), detailed engineering, technical specifications, vendor evaluation, and procurement support for capital projects.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Structural & Mechanical Integrity</h3>
+        <p>Structural analysis, fitness-for-service assessments, materials selection for extreme temperature service, and code compliance reviews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE SPOTLIGHT -->
+<section id="expertise">
+  <div class="section-inner">
+    <div class="section-label">Core Expertise</div>
+    <h2 class="section-title">Cryogenics & Low-Temperature Engineering</h2>
+    <p class="section-subtitle">Deep specialist knowledge in the design and operation of systems that perform reliably at the most extreme low temperatures.</p>
+    <div class="expertise-grid">
+      <div class="expertise-visual">
+        <div class="cryo-molecules">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="cryo-temp">–270°C</div>
+        <div class="cryo-temp-label">Operating Capability Down to Near Absolute Zero</div>
+      </div>
+      <ul class="expertise-list">
+        <li>
+          <div class="exp-icon">⛽</div>
+          <div>
+            <h4>LNG Systems</h4>
+            <p>Liquefaction, storage, regasification, and boil-off gas management for natural gas facilities worldwide.</p>
+          </div>
+        </li>
+        <li>
+          <div class="exp-icon">💧</div>
+          <div>
+            <h4>Liquid Hydrogen</h4>
+            <p>Storage, transport, and handling systems for the emerging hydrogen economy — from electrolysis to end-use.</p>
+          </div>
+        </li>
+        <li>
+          <div class="exp-icon">🧊</div>
+          <div>
+            <h4>Industrial Gases</h4>
+            <p>Air separation, nitrogen, oxygen, and helium systems. Cold box design, insulation engineering, and cryogenic valve specification.</p>
+          </div>
+        </li>
+        <li>
+          <div class="exp-icon">📊</div>
+          <div>
+            <h4>Cryogenic Safety</h4>
+            <p>Risk assessment, material embrittlement analysis, pressure relief design, and regulatory compliance for low-temperature service.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+  <div class="section-inner">
+    <div class="section-label">Knowledge Transfer</div>
+    <h2 class="section-title">Training & Professional Development</h2>
+    <p class="section-subtitle">Practical, industry-focused training delivered by an experienced engineer — not just theory, but real-world application.</p>
+    <div class="training-card">
+      <div>
+        <h3 style="font-size:1.3rem; margin-bottom:0.8rem; color:var(--text-dark);">Customised Training Programmes</h3>
+        <p style="color:var(--text-mid); line-height:1.7; margin-bottom:1.5rem;">
+          Whether for a single engineer or an entire team, our training is tailored to your industry, experience level, and operational context. Sessions can be delivered on-site or remotely.
+        </p>
+        <a href="#contact" class="btn-primary" style="display:inline-flex;">Enquire About Training →</a>
+      </div>
+      <ul class="training-topics">
+        <li>Cryogenic Engineering Fundamentals</li>
+        <li>LNG Technology & Operations</li>
+        <li>Hydrogen Systems & Safety</li>
+        <li>Thermodynamics & Heat Transfer</li>
+        <li>Engineering Unit Operations</li>
+        <li>Process Engineering Essentials</li>
+        <li>Materials for Extreme Temperatures</li>
+        <li>Energy Systems & Efficiency</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY AET -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">The AET Difference</h2>
+    <p class="section-subtitle">What sets us apart in a crowded consulting landscape.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-number">01</div>
+        <h3>Deep Specialist Knowledge</h3>
+        <p>Not generalists — we bring genuine depth in cryogenics, thermodynamics, and energy systems that only comes from decades of hands-on project work.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <h3>Full Project Lifecycle</h3>
+        <p>From feasibility study and FEED through detailed design, procurement, construction support, and commissioning — one trusted partner throughout.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <h3>Practical & Results-Driven</h3>
+        <p>Engineering that works in the real world. We focus on buildable, operable, and maintainable solutions — not just elegant calculations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get Started</div>
+    <h2 class="section-title">Let's Discuss Your Project</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>Whether you need cryogenic design expertise, clean energy engineering support, or customised training — we're ready to help. Reach out and let's explore how AET can add value to your next project.</p>
+        <div class="contact-detail">
+          <div class="cd-icon">✉</div>
+          <a href="mailto:info@advancedengtech.com">info@advancedengtech.com</a>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">📞</div>
+          <span>+61 (0) 400 000 000</span>
+        </div>
+        <div class="contact-detail">
+          <div class="cd-icon">📍</div>
+          <span>Sydney, Australia</span>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for your enquiry. We will be in touch shortly.');">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email Address" required>
+        </div>
+        <input type="text" placeholder="Company / Organisation">
+        <input type="text" placeholder="Subject">
+        <textarea placeholder="Tell us about your project or training needs..."></textarea>
+        <button type="submit" class="btn-primary" style="width:fit-content;">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <span>© 2026 Advanced Engineering Technologies. All rights reserved.</span>
+    <span style="color:var(--ice-blue);">AET</span>
+  </div>
+</footer>
+
+</body>
+</html>
